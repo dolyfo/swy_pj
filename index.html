@@ -3,224 +3,82 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>song-wonyoung · profile.js</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<title>송원영 소개</title>
 <style>
-  :root{
-    --bg:#1c1e26;
-    --panel:#22242f;
-    --tabbar:#181920;
-    --line:#2c2f3a;
-    --text:#cdd3e0;
-    --muted:#6b7080;
-    --key:#c99bf0;
-    --str:#9ece6a;
-    --num:#e0af68;
-    --func:#7dcfff;
-    --comment:#565f89;
-    --accent:#7dcfff;
-    --accent2:#e0af68;
+  body {
+    font-family: 'Segoe UI', sans-serif;
+    background-color: #f4f4f4;
+    display: flex;
+    justify-content: center;
+    padding: 60px 20px;
+    margin: 0;
   }
-  *{box-sizing:border-box;}
-  body{
-    margin:0;
-    background:var(--bg);
-    color:var(--text);
-    font-family:'Inter',sans-serif;
-    min-height:100vh;
-    display:flex;
-    align-items:flex-start;
-    justify-content:center;
-    padding:40px 16px;
+  .card {
+    background: white;
+    max-width: 480px;
+    width: 100%;
+    padding: 40px 32px;
+    border-radius: 12px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+    text-align: center;
   }
-  .window{
-    width:100%;
-    max-width:760px;
-    background:var(--panel);
-    border-radius:10px;
-    overflow:hidden;
-    border:1px solid var(--line);
-    box-shadow:0 20px 60px rgba(0,0,0,0.4);
+  .avatar {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    background-color: #4a90e2;
+    color: white;
+    font-size: 28px;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 20px;
   }
-  .titlebar{
-    background:var(--tabbar);
-    display:flex;
-    align-items:center;
-    padding:10px 14px;
-    gap:8px;
-    border-bottom:1px solid var(--line);
+  h1 {
+    font-size: 22px;
+    margin: 0 0 4px;
   }
-  .dot{width:11px;height:11px;border-radius:50%;}
-  .dot.r{background:#f7768e;}
-  .dot.y{background:#e0af68;}
-  .dot.g{background:#9ece6a;}
-  .filename{
-    margin-left:10px;
-    font-family:'JetBrains Mono',monospace;
-    font-size:12.5px;
-    color:var(--muted);
+  .subtitle {
+    color: #777;
+    font-size: 14px;
+    margin-bottom: 24px;
   }
-  .tabs{
-    display:flex;
-    background:var(--tabbar);
-    border-bottom:1px solid var(--line);
+  ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    text-align: left;
   }
-  .tab{
-    padding:9px 18px;
-    font-family:'JetBrains Mono',monospace;
-    font-size:12.5px;
-    color:var(--muted);
-    border-right:1px solid var(--line);
+  li {
+    padding: 10px 0;
+    border-bottom: 1px solid #eee;
+    font-size: 15px;
   }
-  .tab.active{
-    background:var(--panel);
-    color:var(--text);
-    border-top:2px solid var(--accent);
-    border-bottom:2px solid var(--panel);
-    margin-bottom:-1px;
+  li:last-child {
+    border-bottom: none;
   }
-  .code{
-    display:flex;
-    font-family:'JetBrains Mono',monospace;
-    font-size:13.5px;
-    line-height:1.85;
-    padding:22px 0;
-  }
-  .gutter{
-    padding:0 16px;
-    text-align:right;
-    color:#3b3e4c;
-    user-select:none;
-    min-width:32px;
-  }
-  .content{
-    padding-right:24px;
-    white-space:pre;
-    overflow-x:auto;
-    width:100%;
-  }
-  .k{color:var(--key);}
-  .s{color:var(--str);}
-  .n{color:var(--num);}
-  .f{color:var(--func);}
-  .c{color:var(--comment);}
-  .p{color:var(--text);}
-  .badge-row{
-    display:flex;
-    flex-wrap:wrap;
-    gap:8px;
-    padding:0 24px 24px;
-  }
-  .badge{
-    font-family:'JetBrains Mono',monospace;
-    font-size:11.5px;
-    padding:5px 10px;
-    border-radius:5px;
-    background:rgba(125,207,255,0.1);
-    color:var(--accent);
-    border:1px solid rgba(125,207,255,0.25);
-  }
-  .statusbar{
-    background:var(--tabbar);
-    border-top:1px solid var(--line);
-    padding:7px 16px;
-    display:flex;
-    justify-content:space-between;
-    font-family:'JetBrains Mono',monospace;
-    font-size:11px;
-    color:var(--muted);
-  }
-  .statusbar .right{display:flex;gap:14px;}
-  .statusbar .live{color:var(--str);}
-  .live-dot{
-    display:inline-block;width:6px;height:6px;border-radius:50%;
-    background:var(--str);margin-right:5px;
-  }
-  @media (prefers-reduced-motion: no-preference){
-    .live-dot{animation:pulse 1.6s ease-in-out infinite;}
-  }
-  @keyframes pulse{0%,100%{opacity:1;}50%{opacity:0.35;}}
-  @media (max-width:480px){
-    .code{font-size:12px;}
-    .gutter{min-width:24px;padding:0 10px;}
+  .label {
+    color: #999;
+    font-size: 13px;
+    display: block;
   }
 </style>
 </head>
 <body>
 
-<div class="window">
-  <div class="titlebar">
-    <span class="dot r"></span><span class="dot y"></span><span class="dot g"></span>
-    <span class="filename">profile.js — song-wonyoung/intro-page</span>
-  </div>
-  <div class="tabs">
-    <div class="tab active">profile.js</div>
-    <div class="tab">README.md</div>
-  </div>
-  <div class="code">
-    <div class="gutter">1
-2
-3
-4
-5
-6
-7
-8
-9
-10
-11
-12
-13
-14
-15
-16
-17
-18
-19
-20
-21
-22</div>
-    <div class="content"><span class="c">// 자기소개 - 개발 환경 구축 과제</span>
-<span class="k">const</span> <span class="f">profile</span> = {
-  <span class="p">name:</span> <span class="s">"송원영"</span>,
-  <span class="p">school:</span> <span class="s">"안양대학교"</span>,
-  <span class="p">major:</span> <span class="s">"소프트웨어학과"</span>,
-  <span class="p">studentId:</span> <span class="s">"2022E7319"</span>,
+  <div class="card">
+    <div class="avatar">송</div>
+    <h1>송원영</h1>
+    <p class="subtitle">안양대학교 소프트웨어학과</p>
 
-  <span class="p">stack:</span> [<span class="s">"Java"</span>, <span class="s">"Python"</span>, <span class="s">"Oracle SQL/PL-SQL"</span>, <span class="s">"OpenCV"</span>],
-
-  <span class="p">interests:</span> [
-    <span class="s">"통계 기반 데이터 분석"</span>,
-    <span class="s">"AI 기반 학습/복습 워크플로우 도구 개발"</span>
-  ],
-
-  <span class="p">currentlyBuilding:</span>
-    <span class="s">"대학생 대상 AI 학습 도구 (설문·파일럿 실험 데이터 분석 중)"</span>,
-
-  <span class="f">introduce</span>() {
-    <span class="k">return</span> <span class="s">`안녕하세요, ${</span><span class="k">this</span><span class="s">.name}입니다. 회사 개발 환경을 이 저장소로 시작합니다.`</span>;
-  }
-};
-
-<span class="f">console</span>.<span class="p">log</span>(profile.<span class="f">introduce</span>());</div>
+    <ul>
+      <li><span class="label">학번</span>2022E7319</li>
+      <li><span class="label">사용 기술</span>Java, Python, Oracle SQL/PL-SQL, OpenCV</li>
+      <li><span class="label">관심 분야</span>통계 기반 데이터 분석</li>
+      <li><span class="label">진행 중인 프로젝트</span>대학생 대상 AI 학습 도구 개발</li>
+    </ul>
   </div>
-  <div class="badge-row">
-    <span class="badge">Java</span>
-    <span class="badge">Python</span>
-    <span class="badge">Oracle SQL</span>
-    <span class="badge">OpenCV</span>
-    <span class="badge">Statistics</span>
-  </div>
-  <div class="statusbar">
-    <span><span class="live-dot"></span><span class="live">main</span> · git initialized</span>
-    <span class="right">
-      <span>UTF-8</span>
-      <span>JavaScript</span>
-      <span>Ln 22, Col 1</span>
-    </span>
-  </div>
-</div>
 
 </body>
 </html>
