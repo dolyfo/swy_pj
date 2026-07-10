@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>지뢰찾기</title>
+<link href="https://fonts.googleapis.com/css2?family=VT323&family=Tahoma&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background: #008080;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px 12px;
+    font-family: Tahoma, 'Segoe UI', sans-serif;
+  }
+
+  .outset { border: 3px solid; border-color: #ffffff #808080 #808080 #ffffff; }
+  .inset  { border: 3px solid; border-color: #808080 #ffffff #ffffff #808080; }
+
+  .window {
+    width: 100%;
+    max-width: 380px;
+    background: #c0c0c0;
+    border: 2px solid;
+    border-color: #ffffff #000000 #000000 #ffffff;
+    box-shadow: 2px 2px 0 rgba(0,0,0,0.4);
+  }
+
+  .titlebar {
+    background: linear-gradient(to right, #000080, #1084d0);
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 4px 6px;
+    font-size: 14px;
+    font-weight: bold;
+  }
+  .titlebar-left { display: flex; align-items: center; gap: 6px; }
+  .titlebar-icon {
+    width: 16px; height: 16px;
+    background: #c0c0c0;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 11px;
+  }
+  .titlebar-controls { display: flex; gap: 3px; }
+  .tbtn {
+    width: 18px; height: 16px;
+    background: #c0c0c0;
+    border: 2px solid;
+    border-color: #ffffff #808080 #808080 #ffffff;
+    font-size: 10px;
+    display: flex; align-items: center; justify-content: center;
+    color: #000;
+    font-weight: bold;
+  }
+
+  .menubar {
+    display: flex;
+    gap: 14px;
+    padding: 3px 8px;
+    font-size: 13px;
+    border-bottom: 1px solid #808080;
+  }
+
+  .content { padding: 10px; }
+
+  .hud {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 6px;
+    margin-bottom: 10px;
+  }
+  .counter {
+    background: #000;
+    color: #ff0000;
+    font-family: 'VT323', monospace;
+    font-size: 30px;
+    letter-spacing: 2px;
+    padding: 2px 6px;
+    min-width: 58px;
+    text-align: right;
+  }
+  .face {
+    width: 36px; height: 36px;
+    background: #c0c0c0;
+    font-size: 20px;
+    display: flex; align-items: center; justify-content: center;
+    cursor: default;
+  }
+
+  .difficulty-row {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  .diff-btn {
+    flex: 1;
+    background: #c0c0c0;
+    padding: 8px 4px;
+    text-align: center;
+    font-size: 13px;
+    cursor: default;
+  }
+  .diff-btn.selected {
+    border: 3px solid;
+    border-color: #808080 #ffffff #ffffff #808080;
+    font-weight: bold;
+  }
+  .diff-btn:not(.selected) {
+    border: 3px solid;
+    border-color: #ffffff #808080 #808080 #ffffff;
+  }
+
+  .board-preview {
+    background: #c0c0c0;
+    padding: 6px;
+    margin-bottom: 14px;
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(9, 1fr);
+    gap: 0;
+  }
+  .cell {
+    aspect-ratio: 1;
+    background: #c0c0c0;
+    border: 2px solid;
+    border-color: #ffffff #808080 #808080 #ffffff;
+  }
+
+  .start-btn {
+    width: 100%;
+    background: #c0c0c0;
+    padding: 10px;
+    font-size: 15px;
+    font-weight: bold;
+    text-align: center;
+    cursor: default;
+  }
+  .start-btn.outset { border-width: 3px; }
+
+  .footer-note {
+    text-align: center;
+    font-size: 11px;
+    color: #303030;
+    margin-top: 8px;
+  }
+
+  @media (max-width: 420px) {
+    .counter { font-size: 24px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="window">
+  <div class="titlebar">
+    <div class="titlebar-left">
+      <span class="titlebar-icon">💣</span>
+      <span>지뢰찾기</span>
+    </div>
+    <div class="titlebar-controls">
+      <span class="tbtn">_</span>
+      <span class="tbtn">□</span>
+      <span class="tbtn">×</span>
+    </div>
+  </div>
+
+  <div class="menubar">
+    <span>게임(G)</span>
+    <span>도움말(H)</span>
+  </div>
+
+  <div class="content">
+
+    <div class="hud inset">
+      <div class="counter">010</div>
+      <div class="face outset">🙂</div>
+      <div class="counter">000</div>
+    </div>
+
+    <div class="difficulty-row">
+      <div class="diff-btn selected">초급<br><span style="font-size:11px;color:#404040">9×9 · 10</span></div>
+      <div class="diff-btn">중급<br><span style="font-size:11px;color:#404040">16×16 · 40</span></div>
+      <div class="diff-btn">고급<br><span style="font-size:11px;color:#404040">30×16 · 99</span></div>
+    </div>
+
+    <div class="board-preview inset">
+      <div class="grid">
+        <div class="cell"></div><div class="cell"></div><div class="cell"></div>
+        <div class="cell"></div><div class="cell"></div><div class="cell"></div>
+        <div class="cell"></div><div class="cell"></div><div class="cell"></div>
+        <div class="cell"></div><div class="cell"></div><div class="cell"></div>
+        <div class="cell"></div><div class="cell"></div><div class="cell"></div>
+        <div class="cell"></div><div class="cell"></div><div class="cell"></div>
+        <div class="cell"></div><div class="cell"></div><div class="cell"></div>
+        <div class="cell"></div><div class="cell"></div><div class="cell"></div>
+        <div class="cell"></div><div class="cell"></div><div class="cell"></div>
+      </div>
+    </div>
+
+    <div class="start-btn outset">게임 시작</div>
+    <p class="footer-note">난이도를 선택한 뒤 게임 시작을 누르세요.</p>
+
+  </div>
+</div>
+
+</body>
+</html>
