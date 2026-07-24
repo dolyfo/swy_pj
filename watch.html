@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>디지털 시계</title>
+<link rel="stylesheet" href="css/watch.css">
+</head>
+<body>
+
+  <main class="watch" aria-label="디지털 시계">
+
+    <div class="watch__case">
+
+      <div class="watch__lug watch__lug--top"></div>
+      <div class="watch__lug watch__lug--bottom"></div>
+      <div class="watch__button watch__button--left" aria-hidden="true"></div>
+      <div class="watch__button watch__button--right" aria-hidden="true"></div>
+
+      <header class="watch__status-bar">
+        <div class="watch__battery" role="status" aria-label="배터리 잔량">
+          <span class="watch__battery-icon">
+            <span class="watch__battery-fill" id="batteryFill"></span>
+          </span>
+          <span class="watch__battery-label" id="batteryLabel">100%</span>
+        </div>
+      </header>
+
+      <section class="watch__screen" id="watchScreen">
+        <p class="watch__alert" id="watchAlert" aria-live="assertive"></p>
+        <time class="watch__time" id="clockTime">00:00:00</time>
+        <p class="watch__date" id="clockDate">-- -- --</p>
+        <p class="watch__dead-label" id="deadLabel">배터리 방전</p>
+      </section>
+
+    </div>
+
+    <section class="watch__panel" aria-label="알람 설정">
+      <h2 class="watch__panel-title">알람 설정</h2>
+
+      <form class="watch__alarm-form" id="alarmForm">
+        <label class="watch__field">
+          <span class="watch__field-label">시</span>
+          <input class="watch__field-input" type="number" id="alarmHour" min="0" max="23" placeholder="00" required>
+        </label>
+        <label class="watch__field">
+          <span class="watch__field-label">분</span>
+          <input class="watch__field-input" type="number" id="alarmMinute" min="0" max="59" placeholder="00" required>
+        </label>
+        <label class="watch__field">
+          <span class="watch__field-label">초</span>
+          <input class="watch__field-input" type="number" id="alarmSecond" min="0" max="59" placeholder="00" required>
+        </label>
+        <button class="watch__add-btn" type="submit">추가</button>
+      </form>
+
+      <p class="watch__form-msg" id="alarmMsg" aria-live="polite"></p>
+
+      <h3 class="watch__list-title">알람 현황 <span class="watch__list-count" id="alarmCount">(0/3)</span></h3>
+      <ul class="watch__alarm-list" id="alarmList">
+        <li class="watch__alarm-empty">등록된 알람이 없습니다</li>
+      </ul>
+    </section>
+
+  </main>
+
+  <script src="js/watch.js"></script>
+</body>
+</html>
