@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>To-Do List</title>
+<link rel="stylesheet" href="css/todo.css">
+</head>
+<body>
+
+  <main class="todo" aria-label="할 일 목록">
+    <header class="todo__header">
+      <h1 class="todo__title">To-Do List</h1>
+      <p class="todo__subtitle">오늘의 일정을 관리하세요</p>
+    </header>
+
+    <form class="todo__form" id="todoForm">
+      <input class="todo__input" id="todoInput" type="text" placeholder="할 일을 입력하세요" maxlength="60" required>
+      <button class="todo__add-btn" type="submit">추가</button>
+    </form>
+
+    <p class="todo__hint" id="todoHint">
+      <strong>이벤트 안내 ·</strong>
+      체크박스 클릭 → 완료 처리&nbsp;/&nbsp;완료 취소&nbsp;·&nbsp;
+      × 버튼 클릭 → 해당 일정 삭제&nbsp;·&nbsp;
+      추가 버튼(또는 Enter) → 새 일정 등록
+    </p>
+
+    <ul class="todo__list" id="todoList">
+      <li class="todo__empty">등록된 일정이 없습니다</li>
+    </ul>
+
+    <p class="todo__count" id="todoCount"></p>
+  </main>
+
+  <script src="js/todo.js"></script>
+</body>
+</html>
